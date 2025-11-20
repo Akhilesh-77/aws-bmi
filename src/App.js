@@ -1,25 +1,21 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
 
-function App() {
+export default function App() {
+  const [w,setW]=useState(""); const [h,setH]=useState(""); const [b,setB]=useState("");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{textAlign:"center",marginTop:"60px"}}>
+      <h2>BMI Calculator 💛</h2>
+
+      <div style={{display:"flex",gap:"10px",justifyContent:"center"}}>
+        <p> Enter: </p> <br/>
+        <input placeholder="kg" value={w} onChange={e=>setW(e.target.value)}/> <br/>
+        <br/><p> Enter: </p> <br/>
+        <input placeholder="cm" value={h} onChange={e=>setH(e.target.value)}/> <br/>
+        <button onClick={()=>setB((Number(w)/((Number(h)/100)**2)).toFixed(2))}>Calc</button>
+      </div>
+
+      {b && <h3 style={{marginTop:"15px"}}>Your BMI: {b}</h3>}
     </div>
   );
 }
-
-export default App;
